@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@config "../tailwind.config.js";
+/* or specify a relative path if it's elsewhere, e.g., "../../tailwind.config.js" */
+
+
+@font-face {
+    font-family: MyCustomFont; /* A custom name you choose */
+    src: url('./assets/Bamini_Tamil_04.ttf') ;
+    font-weight: 900; /* Adjust as needed for font weight */
+  font-style: normal;/* Optional: define style */
+  }
+
+@theme{
+    --font-doto: MyCustomFont;
+}
