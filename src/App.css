@@ -1,102 +1,102 @@
-*{
-  padding: 0;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+* {
   margin: 0;
+  padding: 0;
   box-sizing: border-box;
+  font-family: 'Playfair Display', serif;
 }
-.swiper-slide img {
-  transition: transform 0.4s ease, filter 0.4s ease;
-  filter:
-  drop-shadow(0 15px 80px rgba(5, 5, 5, 0.989))
+html,body{
+  width:100%;
+  overflow-x: hidden;
 }
 
+/* Swiper container */
+.swiper {
+  overflow: visible;
+}
+
+/* Slides */
+.swiper-slide {
+  overflow: visible;
+}
+
+
+/* Images */
+.swiper-slide img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+
+  filter: drop-shadow(0 15px 80px rgba(5, 5, 5, 0.9));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* Active slide image */
 .swiper-slide-active img {
-  transform: scale(1.2); /* make active image bigger */
+  transform: scale(1.2);
   filter:
     drop-shadow(0 10px 50px rgb(249, 249, 249))
     drop-shadow(0 10px 10px rgb(248, 248, 248))
     drop-shadow(0 5px 4px rgb(248, 248, 248));
 }
 
-/* allow center image to overflow outside slider */
-html,
-body {
-  overflow-x: hidden;
-  margin: 0;
-}
-
-.swiper {
-  overflow: visible;
-}
-
-.swiper-slide {
-  overflow: visible;
-}
-
-.swiper-slide img {
-  max-width: 300px;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  transition: transform 0.4s ease, filter 0.4s ease;
-}
-
-.swiper-slide-active img {
-  transform: scale(1.2);
-}
-
-.swiper-slide img {
-  width: 100%;
-  max-width: 300px; /* ensures none go too far */
-  height: auto;
-  object-fit: contain;
-  animation: appear  0.4s normal;
-  transition: transform 0.4s ease, filter 0.4s ease;
-}
-
-
-
-@keyframes scaleIn {
+/* Animations */
+@keyframes appear {
   from {
-    transform: scale(0.85);
     opacity: 0;
+    transform: scale(0.5);
   }
   to {
+    opacity: 1;
     transform: scale(1);
+  }
+}
+
+.arrive-ani {
+  animation: appear 0.5s ease-out;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: reveal linear forwards;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+@keyframes reveal {
+  to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
-
-.animate-scaleIn {
-  animation: scaleIn 0.25s ease-out;
+body {
+  font-family: 'Inter', sans-serif;
 }
 
-@keyframes appear{
-  from{
-    opacity: 0;
-    scale: 0.5;
-  }
-  to{
-    opacity: 1;
-    scale:1;
-  }
+.heading {
+  font-family: 'Playfair Display', serif;
+}
+.logo {
+  font-family: 'Noto Serif', serif;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-@keyframes appearr{
-  0%{
-    opacity: 0;
-    scale: 0.5;
-  }
-  50%{
-    opacity: 0.5;
-    scale:0.8
-  }
-  100%{
-    opacity: 1;
-    scale:1;
-  }
+.nav-text {
+  font-family: 'Noto Sans', sans-serif;
+}
+/* hidden state */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
 }
 
-
-.arrive-ani{
-  animation: appear 0.5s linear;
+/* visible state */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
 }

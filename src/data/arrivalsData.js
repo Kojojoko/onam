@@ -1,15 +1,15 @@
-import i1 from "./arrival/i1.jpg";
-import i2 from "./arrival/i2.jpg";
-import p1 from "./arrival/p1.jpg";
-import p2 from "./arrival/p2.jpg";
-import l1 from "./arrival/l1.jpg";
-import l2 from "./arrival/l2.jpg";
-import o1 from "./arrival/o1.jpg";
-import o2 from "./arrival/o2.jpg";
-import v1 from "./arrival/v1.jpg";
-import v2 from "./arrival/v2.jpg";
-import m1 from "./arrival/m1.jpg";
-import m2 from "./arrival/m2.jpg";
+import i1 from "../assets/arrival/i1.jpg";
+import i2 from "../assets/arrival/i2.jpg";
+import p1 from "../assets/arrival/p1.jpg";
+import p2 from "../assets/arrival/p2.jpg";
+import l1 from "../assets/arrival/l1.jpg";
+import l2 from "../assets/arrival/l2.jpg";
+import o1 from "../assets/arrival/o1.jpg";
+import o2 from "../assets/arrival/o2.jpg";
+import v1 from "../assets/arrival/v1.jpg";
+import v2 from "../assets/arrival/v2.jpg";
+import m1 from "../assets/arrival/m1.jpg";
+import m2 from "../assets/arrival/m2.jpg";
 
 const arrivals = [
   {

@@ -1,88 +1,91 @@
-import ImageSlider from "./ImageSilder";
-import Navbar from "./NavBar";
+import ImageSlider from "./components/ImageSilder";
+import Navbar from "./components/Navbar";
 import "./App.css";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import one from "./output_images/1.png";
-import two from "./output_images/2.png";
-import three from "./output_images/3.png";
-import four from "./output_images/4.png";
-import five from "./output_images/5.png";
-import six from "./output_images/6.png";
-import seven from "./output_images/7.png";
-import { useState } from "react";
-import ProductCard from "./ProductCard";
-import NewArrival from "./NewArrival";
-import Aesthe from "./Aesthe";
+import { useEffect, useState } from "react";
 
-const images = [
-  {
-    src: one,
-    title: "கசவு சேலை",
-    description: "உயர்தர பாரம்பரிய கேரள சேலை",
-    price: 2499,
-  },
-  {
-    src: two,
-    title: "ഓണം സാരി",
-    description: "Premium handwoven saree",
-    price: 2899,
-  },
-  {
-    src: three,
-    title: "பட்டு கசவு சேலை",
-    description: "மென்மையான பட்டுத் துணியுடன் கசவு வேலைப்பாடு",
-    price: 3299,
-  },
-  {
-    src: four,
-    title: "Kerala Set Saree",
-    description: "Classic off-white saree with golden kasavu border",
-    price: 1999,
-  },
-  {
-    src: five,
-    title: "ഓണം സ്പെഷ്യൽ കസവ്",
-    description: "Handwoven kasavu saree for festive occasions",
-    price: 3599,
-  },
-  {
-    src: six,
-    title: "Traditional Kasavu",
-    description: "Elegant Kerala traditional saree with rich border",
-    price: 2799,
-  },
-  {
-    src: seven,
-    title: "ഓണം പാരമ്പര്യം",
-    description: "Grand Onam saree with premium zari work",
-    price: 3999,
-  },
-];
+import HomePage from "./pages/HomePage";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import CartPage from "./pages/CartPage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import ProductsPage from "./pages/ProductsPage";
+import SearchPage from "./pages/SearchPage";
+import SareeCollection from "./pages/SareeCollection";
+
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   const [selected, setSelected] = useState(null);
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("cart"));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Save cart to localStorage whenever it changes
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cartItems));
+  }, [cartItems]);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 900,
+      easing: "ease-out-cubic",
+      once: false,
+    });
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div >
-  <div className="min-h-screen bg-[bisque] flex flex-col">
-      <Navbar />
+    <Router>
+      <Navbar cartItems={cartItems} /> {/* pass cart items for badge */}
+      <Routes>
+        {/* Home page with sliders, arrivals, banners etc */}
+        <Route
+          path="/"
+          element={
+            <HomePage
+              selected={selected}
+              setSelected={setSelected}
+              cartItems={cartItems}
+              setCartItems={setCartItems}
+            />
+          }
+        />
 
-      {/* Swiper gallery */}
-      <div className="flex-1 flex items-center justify-center relative overflow-visible">
-        <ImageSlider images={images} onSelect={setSelected} />
-      </div>
+        {/* Cart page */}
+        <Route
+          path="/cart"
+          element={<CartPage cartItems={cartItems} setCartItems={setCartItems} />}
+        />
 
-      {/* Modal overlay */}
-      {selected && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="relative">
-            <ProductCard product={selected} onClose={() => setSelected(null)} />
-          </div>
-        </div>
-      )}
-    </div>
-<NewArrival/>
-<Aesthe/>
-</div>
+        {/* Auth Pages */}
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+
+        {/* Products Page */}
+        <Route
+          path="/products"
+          element={<ProductsPage cartItems={cartItems} setCartItems={setCartItems} />}
+        />
+
+        {/* Search Page */}
+        <Route
+          path="/search"
+          element={<SearchPage cartItems={cartItems} setCartItems={setCartItems} />}
+        />
+
+        {/* Admin Dashboard */}
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+
+      </Routes>
+    </Router>
   );
 }
 

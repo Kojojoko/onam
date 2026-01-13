@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "daisyui";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
 
 @config "../tailwind.config.js";
 /* or specify a relative path if it's elsewhere, e.g., "../../tailwind.config.js" */
@@ -13,4 +16,12 @@
 
 @theme{
     --font-doto: MyCustomFont;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.heading {
+  font-family: 'Playfair Display', serif;
 }
