@@ -34,38 +34,66 @@ const LoginPage = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[bisque]">
-            <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
-                <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">Login</h2>
-                {error && <p className="text-red-500 text-center mb-4">{error}</p>}
-                <form onSubmit={handleLogin} className="flex flex-col gap-4">
-                    <input
-                        type="email"
-                        placeholder="Email"
-                        className="p-3 border rounded-lg text-black outline-none focus:ring-2 focus:ring-pink-500"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        className="p-3 border rounded-lg text-black outline-none focus:ring-2 focus:ring-pink-500"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
+        <div className="min-h-screen flex items-center justify-center relative bg-black">
+            {/* Background Image */}
+            <div
+                className="absolute inset-0 z-0 bg-cover bg-center opacity-60"
+                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2574&auto=format&fit=crop')" }}
+            ></div>
+
+            {/* Overlay Gradient */}
+            <div className="absolute inset-0 z-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+
+            {/* Glassmorphism Card */}
+            <div className="relative z-10 bg-white/10 backdrop-blur-md p-10 rounded-2xl shadow-2xl w-full max-w-sm border border-white/20">
+                <div className="text-center mb-8">
+                    <h2 className="text-4xl font-bold text-white mb-2 heading">Welcome Back</h2>
+                    <p className="text-gray-300 text-sm">Sign in to continue your journey</p>
+                </div>
+
+                {error && (
+                    <div className="bg-red-500/20 border border-red-500/50 text-red-200 text-sm p-3 rounded-lg mb-6 text-center">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleLogin} className="flex flex-col gap-6">
+                    <div className="space-y-1">
+                        <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider ml-1">Email Address</label>
+                        <input
+                            type="email"
+                            placeholder="name@example.com"
+                            className="w-full p-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all font-medium"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <div className="space-y-1">
+                        <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider ml-1">Password</label>
+                        <input
+                            type="password"
+                            placeholder="••••••••"
+                            className="w-full p-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all font-medium"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+
                     <button
                         type="submit"
-                        className="bg-black text-white py-3 rounded-lg font-bold hover:opacity-80 transition"
+                        className="w-full bg-gradient-to-r from-pink-600 to-purple-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-pink-500/30 transition-all transform hover:-translate-y-1"
                     >
-                        Login
+                        Sign In
                     </button>
                 </form>
-                <p className="mt-4 text-center text-gray-600">
+
+                <p className="mt-8 text-center text-gray-400 text-sm">
                     Don't have an account?{" "}
-                    <Link to="/register" className="text-pink-600 font-bold hover:underline">
-                        Register
+                    <Link to="/register" className="text-white font-bold hover:text-pink-400 transition ml-1">
+                        Create One
                     </Link>
                 </p>
             </div>

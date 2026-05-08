@@ -15,8 +15,19 @@ export default function ImageSlider({ images, onSelect }) {
       modules={[EffectCoverflow, Autoplay]}
       coverflowEffect={{ rotate: 0, stretch: 80, depth: 200, modifier: 1.5, slideShadows: false }}
       className="w-full max-w-[100%] overflow-hidden relative"
+      breakpoints={{
+        0: {
+          slidesPerView: 1,
+        },
+        640: {
+          slidesPerView: 2,
+        },
+        1024: {
+          slidesPerView: 3,
+        },
+      }}
     >
-      <div className="absolute top-4 right-4 z-50">
+      <div className="absolute top-4 right-4 z-50 hidden md:block">
         <button
           onClick={() => window.location.href = '/products'} // Using simple navigation or pass navigate prop if preferred
           className="bg-black/50 hover:bg-black/70 text-white px-4 py-2 rounded-full text-sm font-bold backdrop-blur-sm transition-all"

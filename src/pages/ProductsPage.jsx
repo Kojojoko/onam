@@ -41,33 +41,48 @@ const ProductsPage = ({ cartItems, setCartItems }) => {
 
     return (
         <div className="min-h-screen bg-[bisque] p-8">
-            <h1 className="text-4xl font-bold text-center mb-10 text-gray-800">Onam Special Collection</h1>
+            <h1 className="text-5xl font-bold text-center mb-16 text-gray-900 heading tracking-tight">
+                Specials
+            </h1>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 max-w-7xl mx-auto">
                 {products.map((product) => (
-                    <div key={product._id} className="bg-white rounded-xl shadow-lg p-4 flex flex-col hover:shadow-2xl transition-all duration-300">
-                        <div className="h-48 flex items-center justify-center mb-4 overflow-hidden relative">
+                    <div
+                        key={product._id}
+                        className="group relative bg-transparent flex flex-col"
+                    >
+                        {/* Image Container with premium shadow */}
+                        <div className="relative aspect-[3/4] overflow-hidden rounded-lg shadow-xl shadow-orange-900/10 transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:shadow-orange-900/20 bg-white">
                             <img
                                 src={product.imageUrl}
                                 alt={product.title}
-                                className="w-full h-full object-contain hover:scale-105 transition-transform duration-300 rounded"
-                                onError={(e) => e.target.style.display = 'none'} // Hide broken images or we can set a fallback
+                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                onError={(e) => {
+                                    e.target.src = "https://via.placeholder.com/400x533?text=Product+Image";
+                                }}
                             />
-                        </div>
-
-                        <div className="flex-1 flex flex-col">
-                            <h3 className="font-bold text-gray-800 line-clamp-1 mb-2" title={product.title}>{product.title}</h3>
-                            <p className="text-gray-500 text-sm line-clamp-2 mb-4 flex-1">{product.description}</p>
-                            <div className="flex items-center justify-between mt-auto">
-                                <span className="text-xl font-bold text-pink-600">₹{product.price}</span>
+                            {/* Hover Buttons Overlay */}
+                            <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out flex gap-2">
                                 <button
                                     onClick={() => addToCart(product)}
-                                    className="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition"
-                                    title="Add to Cart"
+                                    className="flex-1 bg-white text-black py-3 rounded font-medium shadow-lg hover:bg-gray-100 transition-colors flex items-center justify-center gap-2"
                                 >
-                                    <MdShoppingCart className="text-xl" />
+                                    <MdShoppingCart /> Add
                                 </button>
                             </div>
+                        </div>
+
+                        {/* Minimal Info */}
+                        <div className="mt-4 text-center">
+                            <h3 className="text-lg font-medium text-gray-900 heading line-clamp-1 mb-1">
+                                {product.title}
+                            </h3>
+                            <p className="text-gray-500 text-xs uppercase tracking-widest mb-2 font-medium">
+                                Traditional
+                            </p>
+                            <span className="text-xl font-semibold text-gray-900 font-sans">
+                                ₹{product.price}
+                            </span>
                         </div>
                     </div>
                 ))}

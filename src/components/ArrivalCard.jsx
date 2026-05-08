@@ -25,42 +25,48 @@ function ArrivalCard({ item, cartItems, setCartItems }) {
     }
   };
   return (
-    <div className="w-[250px] rounded-2xl shadow-lg p-1 mt-10 overflow-hidden group hover:shadow-2xl transition-shadow duration-300 bg-white arrival-ani">
-
-      {/* Image */}
-      <div className="relative h-[340px] flex items-center justify-center overflow-hidden">
+    <div className="w-[280px] rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 bg-white border border-gray-100 group flex flex-col mt-10 arrival-ani">
+      {/* Image Container */}
+      <div className="relative aspect-[3/4] overflow-hidden bg-gray-50 flex items-center justify-center">
         <img
           src={item.img1}
-          className="absolute h-full scale-110 object-contain transition-opacity duration-300 group-hover:opacity-0"
+          alt={item.title}
+          className="absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-0"
         />
         <img
           src={item.img2}
-          className="absolute h-full scale-110 object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          alt={item.title}
+          className="absolute inset-0 w-full h-full object-cover transition-all duration-700 scale-110 opacity-0 group-hover:opacity-100 group-hover:scale-100"
         />
+        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
 
       {/* Content */}
-      <div className="p-6 bg-[bisque] text-center ">
-        <h3 className="text-xl font-semibold text-gray-900 truncate">
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="text-lg font-semibold text-gray-900 heading line-clamp-1 mb-1">
           {item.title}
         </h3>
-
-        <p className="text-base text-gray-500 mt-2 line-clamp-2">
-          {item.description}
+        <p className="text-gray-500 text-xs mb-4 uppercase tracking-wider">
+          New Arrival
         </p>
 
-        <div className="flex items-center justify-center gap-4 mt-5">
-          <span className="text-pink-600 font-bold text-xl">
-            ₹{item.price}
-          </span>
+        <div className="mt-auto flex items-center justify-between">
+          <div className="flex flex-col">
+            <span className="text-sm text-gray-400 line-through">₹{Math.round(item.price * 1.2)}</span>
+            <span className="text-xl font-bold text-gray-900">
+              ₹{item.price}
+            </span>
+          </div>
 
-          <button className="bg-blue-300 text-black px-8 py-2 text-sm font-bold rounded hover:bg-purple-700 hover:text-white transition" onClick={addToCart}>
+          <button
+            className="bg-black text-white px-5 py-2 rounded-lg hover:bg-gray-800 transition-all duration-300 text-sm font-medium"
+            onClick={addToCart}
+          >
             Add
           </button>
         </div>
       </div>
     </div>
-
   );
 }
 

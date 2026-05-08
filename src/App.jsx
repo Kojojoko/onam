@@ -34,12 +34,18 @@ function App() {
   }, [cartItems]);
 
   useEffect(() => {
+    // Prevent browser from restoring scroll position on refresh
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    window.scrollTo(0, 0);
+
     AOS.init({
       duration: 900,
       easing: "ease-out-cubic",
       once: false,
     });
-    window.scrollTo(0, 0);
   }, []);
 
   return (
